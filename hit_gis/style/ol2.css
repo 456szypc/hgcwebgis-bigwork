@@ -1,0 +1,254 @@
+
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Microsoft YaHei', sans-serif;
+    }
+    
+    body {
+        background-color: #f5f5f5;
+        color: #333;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* 第一行 - 标题 */
+    .header {
+        background: linear-gradient(135deg, #1a6ca1, #0a4d7a);
+        color: white;
+        padding: 15px 20px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+    
+    /* 第二行 - 主要内容区 */
+    .main-content {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+    }
+    
+    /* 左侧图层列表 */
+    .layer-panel {
+        width: 250px;
+        background-color: white;
+        padding: 15px;
+        border-right: 1px solid #ddd;
+        overflow-y: auto;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .layer-panel h2 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: #0a4d7a;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 8px;
+    }
+    
+    .layer-list {
+        list-style: none;
+    }
+    
+    .layer-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        margin-bottom: 8px;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .layer-item:hover {
+        background-color: #e9f5ff;
+    }
+    
+    .layer-item.active {
+        background-color: #d1e9ff;
+        border-left: 4px solid #0a4d7a;
+    }
+    
+    .layer-checkbox {
+        margin-right: 10px;
+    }
+    
+    .layer-name {
+        font-weight: bold;
+    }
+    
+    /* 右侧地图容器 */
+    .map-container {
+        flex: 1;
+        position: relative;
+        background-color: #e9e9e9;
+    }
+    
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+    
+    /* 坐标显示浮动框 */
+    .coordinate-display {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 8px 12px;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        font-size: 0.9rem;
+        z-index: 1000;
+        border: 1px solid #ccc;
+    }
+    
+    /* 第三行 - 工具栏 */
+    .toolbar {
+        background-color: white;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        border-top: 1px solid #ddd;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .toolbar h3 {
+        margin-right: 15px;
+        color: #0a4d7a;
+        font-size: 1.1rem;
+    }
+    
+    .tool-buttons {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .tool-btn {
+        padding: 8px 15px;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+    }
+    
+    .tool-btn:hover {
+        background-color: #e0e0e0;
+    }
+    
+    .tool-btn.active {
+        background-color: #0a4d7a;
+        color: white;
+        border-color: #0a4d7a;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+        }
+        
+        .layer-panel {
+            width: 100%;
+            max-height: 200px;
+        }
+    }
+
+
+
+/* 查询定位面板 */
+.search-panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    width: 300px;
+    display: none;
+}
+
+.search-panel h4 {
+    margin-bottom: 10px;
+    color: #0a4d7a;
+    font-size: 1.1rem;
+}
+
+.search-panel select,
+.search-panel input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.search-panel button {
+    width: 100%;
+    padding: 8px;
+    background-color: #0a4d7a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.search-panel button:hover {
+    background-color: #1a6ca1;
+}
+
+.search-results {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.search-result-item {
+    padding: 8px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.search-result-item:hover {
+    background-color: #f0f8ff;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+/* 高亮显示被查询到的要素 */
+.highlight-feature {
+    stroke: #ff0000;
+    stroke-width: 3;
+    fill: rgba(255, 0, 0, 0.1);
+}
+
+.ol-viewport canvas,
+.ol-viewport img,
+.ol-viewport video {
+    overflow: hidden;
+    overflow: clip;
+}
+
+.map-container {
+    contain: paint;
+}

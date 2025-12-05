@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑龙江工程学院校园地理信息系统</title>
+    <link rel="stylesheet" href="./style/ol.css">
+    <link rel="stylesheet" href="./style/ol2.css">
+    
+    <script src="./js/ol.js"></script>
+    <script src="./js/ol2.js"></script>
+    <script src="./js/layer_tests.js"></script>
+</head>
+<body onload="loadMap();">
+    <!-- 第一行 - 标题 -->
+    <div class="header">
+        <h1>黑龙江工程学院校园地理信息系统</h1>
+    </div>
+    
+    <!-- 第二行 - 主要内容区 -->
+    <div class="main-content">
+        <!-- 左侧图层列表 -->
+        <div class="layer-panel">
+            <h2>图层列表</h2>
+            <ul class="layer-list">
+                <li class="layer-item active" data-layer="hljit_campus">
+                    <input type="checkbox" class="layer-checkbox" id="chk-hljit_campus" name="hljit_campus" checked>
+                    <div>
+                        <div class="layer-name">校园遥感影像</div>
+                        <div class="layer-description">高分辨率校园遥感影像</div>
+                    </div>
+                </li>
+                <li class="layer-item active" data-layer="hljit">
+                    <input type="checkbox" class="layer-checkbox" id="chk-hljit" name="hljit" checked>
+                    <div>
+                        <div class="layer-name">校园基础地图</div>
+                        <div class="layer-description">校园范围</div>
+                    </div>
+                </li>
+                <li class="layer-item" data-layer="hljit_poi">
+                    <input type="checkbox" class="layer-checkbox" id="chk-hljit_poi" name="hljit_poi" checked>
+                    <div>
+                        <div class="layer-name">餐饮美食</div>
+                        <div class="layer-description">校园美食</div>
+                    </div>
+                </li>
+                <li class="layer-item" data-layer="hljit_road">
+                    <input type="checkbox" class="layer-checkbox" id="chk-hljit_road" name="hljit_road" checked>
+                    <div>
+                        <div class="layer-name">道路网络</div>
+                        <div class="layer-description">校园道路和路径</div>
+                    </div>
+                </li>
+                <li class="layer-item" data-layer="hljit_building">
+                    <input type="checkbox" class="layer-checkbox" id="chk-hljit_building" name="hljit_building">
+                    <div>
+                        <div class="layer-name">建筑物轮廓</div>
+                        <div class="layer-description">校园建筑轮廓信息</div>
+                    </div>
+                </li>
+                
+            </ul>
+        </div>
+        
+        <!-- 右侧地图容器 -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="coordinate-display">
+                坐标: 经度: --, 纬度: --
+            </div>
+            <!-- 查询定位面板 -->
+            <div class="search-panel">
+                <h4>查询定位</h4>
+                <select id="search-layer">
+                    <option value="poi">餐饮美食</option>
+                    <option value="road">道路网络</option>
+                    <option value="building">建筑物轮廓</option>
+                </select>
+                <label style="display:block;margin-top:6px;">
+                    <input type="checkbox" id="exact-match"> 精确匹配
+                </label>
+                <input type="text" id="search-input" placeholder="输入查询关键词">
+                <button id="search-btn">查询</button>
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 第三行 - 工具栏 -->
+    <div class="toolbar">
+        <h3>地图工具:</h3>
+        <div class="tool-buttons">
+            <button class="tool-btn" id="zoom-in">地图放大</button>
+            <button class="tool-btn" id="zoom-out">地图缩小</button>
+            <button class="tool-btn" id="draw-point">画点</button>
+            <button class="tool-btn" id="draw-line">画折线</button>
+            <button class="tool-btn" id="draw-circle">画圆</button>
+            <button class="tool-btn" id="draw-polygon">画多边形</button>
+            <button class="tool-btn" id="clear-drawings">清除绘制</button>
+            <button class="tool-btn" id="query-location">查询定位</button>
+        </div>
+    </div>
+
+    
+</body>
+</html>

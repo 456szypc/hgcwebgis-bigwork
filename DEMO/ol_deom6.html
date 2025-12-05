@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS</title>
+    <link rel="stylesheet" href="./ol.css">
+    <script src="./ol.js"></script>
+    <style>
+        body,
+        html {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 85%;
+        }
+
+        .toolbar {
+            width: 100%;
+            height: 15%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border-top: 2px solid #ccc;
+        }
+
+        .tool-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .tool-btn:hover {
+            background-color: #45a049;
+        }
+
+        .tool-btn.active {
+            background-color: #2196F3;
+        }
+    </style>
+</head>
+
+<body onload="loadMap();">
+    <div class="container">
+        <!-- 第一行：地图 -->
+        <div id="map" class="map-container"></div>
+        
+        <!-- 第二行：工具栏 -->
+        <div class="toolbar">
+            <button class="tool-btn" id="draw-point">画点</button>
+            <button class="tool-btn" id="draw-line">画折线</button>
+
+            
+            <button class="tool-btn" id="clear-all">清除绘制</button>
+        </div>
+    </div>
+
+    <script>
+        var map;
+        var drawInteraction;
+        var vectorSource;
+        var vectorLayer;
+
+        function loadMap() {
+            // 初始化矢量图层
+            vectorSource = new ol.source.Vector();
+            vectorLayer = new ol.layer.Vector({
+                source: vectorSource,
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 0, 0, 0.2)'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#ff0000',
+                        width: 2
+                    }),
+                    image: new ol.style.Circle({
+                        radius: 6,
+                        fill: new ol.style.Fill({
+                            color: '#ff0000'
+                        })
+                    })
+                })
+            });
+
+            map = new ol.Map({
+                target: 'map',
+                layers: [
+                    new ol.layer.Tile({
+                        source: new ol.source.TileWMS({
+                            url: 'http://localhost:8080/geoserver/szyuse/wms',
+                            params: { 'LAYERS': 'szyuse:building' },
+                            serverType: 'geoserver',
+                            tiled: false
+                        })
+                    }),
+                    vectorLayer
+                ],
+                view: new ol.View({
+                    center: ol.proj.fromLonLat([126.682, 45.5040]),
+                    zoom: 10
+                })
+            });
+
+            // 添加绘图按钮事件监听
+            setupDrawingTools();
+        }
+
+        function setupDrawingTools() {
+            // 画点功能
+            document.getElementById('draw-point').addEventListener('click', function() {
+                startDrawing('Point');
+                setActiveButton(this);
+            });
+
+            // 画折线功能
+            document.getElementById('draw-line').addEventListener('click', function() {
+                startDrawing('LineString');
+                setActiveButton(this);
+            });
+            //补全代码：同学们添加绘制多边形功能--------------------------------------------------
+
+
+
+
+            //----------------------------------------------------------------------------------
+            
+
+            // 清除所有图形
+            document.getElementById('clear-all').addEventListener('click', function() {
+                vectorSource.clear();
+                if (drawInteraction) {
+                    map.removeInteraction(drawInteraction);
+                    drawInteraction = null;
+                }
+                clearActiveButtons();
+            });
+
+            // 点击地图空白处取消当前绘图工具
+            map.on('click', function(evt) {
+                // 检查是否点击到了要素，如果没有则取消绘图
+                var features = map.getFeaturesAtPixel(evt.pixel);
+                if (features.length === 0 && drawInteraction) {
+                    map.removeInteraction(drawInteraction);
+                    drawInteraction = null;
+                    clearActiveButtons();
+                }
+            });
+        }
+
+        function startDrawing(type) {
+            // 移除现有的绘图交互
+            if (drawInteraction) {
+                map.removeInteraction(drawInteraction);
+            }
+
+            // 创建新的绘图交互
+            drawInteraction = new ol.interaction.Draw({
+                source: vectorSource,
+                type: type
+            });
+
+            // 添加到地图
+            map.addInteraction(drawInteraction);
+
+            // 绘图完成事件
+            drawInteraction.on('drawend', function(evt) {
+                console.log('绘图完成:', evt.feature);
+                console.log('图形类型:', type);
+            });
+        }
+
+        function setActiveButton(button) {
+            // 清除所有按钮的激活状态
+            var buttons = document.querySelectorAll('.tool-btn');
+            buttons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            // 设置当前按钮为激活状态
+            button.classList.add('active');
+        }
+
+        function clearActiveButtons() {
+            var buttons = document.querySelectorAll('.tool-btn');
+            buttons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+
+</html>
